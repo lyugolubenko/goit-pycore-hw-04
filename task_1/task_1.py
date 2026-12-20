@@ -1,8 +1,10 @@
 
+from pathlib import Path
+
 # Обчислюємо загальну та середню заробітну плату
 def calculate_salary_stats(file_path):
     
-    total_salary = 0
+    total_salary = 0.0
     count = 0
     
     try:
@@ -12,7 +14,7 @@ def calculate_salary_stats(file_path):
             # Зчитуємо файл рядок за рядком
             for line in file:
                 
-            # Розділяємо рядок на ім'я та зарплату
+                # Розділяємо рядок на ім'я та зарплату
                 result = line.strip().split(",")
                 name = result[0].strip()
                 
@@ -48,11 +50,18 @@ def calculate_salary_stats(file_path):
     except ValueError:
         print(f"Помилка обробки файлу {file_path}.")
         return 0.0, 0.0
-       
-# Основна частина програми            
-file_path = "task_1/salary.txt"           
+    
+    # Обробляємо інші помилки читання файлу
+    except OSError:
+        print(f"Не вдалося прочитати файл {file_path}.")
+        return 0.0, 0.0
+                  
+# Основна частина програми
+if __name__ == "__main__":
+    file_path = Path(__file__).resolve().parent / "salary.txt"
 
-# Викликаємо функцію для обчислення загальної та середньої зарплати
-total, average = calculate_salary_stats(file_path)
-print(f"Загальна сума заробітної плати: {total}")
-print(f"Середня заробітна плата: {average}")
+    # Викликаємо функцію для обчислення загальної та середньої зарплати
+    total, average = calculate_salary_stats(file_path)
+
+    print(f"Загальна сума заробітної плати: {total}")
+    print(f"Середня заробітна плата: {average}")

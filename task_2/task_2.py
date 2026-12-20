@@ -39,7 +39,7 @@ def get_cats_info(path):
 # Перевірка роботи скрипту
 if __name__ == "__main__":
     # 1. Абсолютний шлях до папки, де лежить скрипт (task_2.py)
-    current_dir = pathlib.Path(__file__).parent
+    current_dir = pathlib.Path(__file__).resolve().parent
     
     # 2. Об'єднання шляху до папки з назвою файлу cats_info.txt
     file_path = current_dir / "cats_info.txt"
